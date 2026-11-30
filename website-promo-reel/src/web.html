@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IN;src:url(file:///usr/share/fonts/opentype/inter/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:IN;src:url(file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:IN;src:url(file:///usr/share/fonts/opentype/inter/InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:IN;src:url(file:///usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf);font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:IN,'Noto Color Emoji',sans-serif;-webkit-font-smoothing:antialiased;color:#f5f5f7}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#05060a}
+.abs{position:absolute}.c{left:0;right:0;text-align:center}
+.scene{position:absolute;inset:0;display:none}
+.glow{position:absolute;border-radius:50%;filter:blur(120px)}
+.big{font-weight:700;letter-spacing:-.045em;line-height:1.02}
+.win{position:absolute;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.win .bar{height:44px;background:#f1f1f3;display:flex;align-items:center;gap:9px;padding:0 16px}
+.win .bar i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.win .bar span{margin-left:14px;flex:1;height:28px;border-radius:14px;background:#fff;color:#555;font-weight:600;font-size:17px;display:flex;align-items:center;padding:0 14px}
+.win img{display:block;width:100%}
+.pill{position:absolute;display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px);border-radius:999px;padding:18px 30px;font-weight:600;font-size:36px;white-space:nowrap}
+.dots i{display:inline-block;width:20px;height:20px;border-radius:50%;background:#f5f5f7;margin:0 4px}
+.bub{position:absolute;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.bub .av{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:#1c1d22;border:2px solid rgba(255,255,255,.15)}
+.bub .tx{background:#2b6cf6;color:#fff;font-weight:600;font-size:30px;padding:16px 24px;border-radius:26px 26px 26px 8px}
+.bub.g .tx{background:#3fa33e}
+.bub.w .tx{background:#f5f5f7;color:#111}
+.cur{position:absolute;width:56px;height:64px;z-index:40;pointer-events:none}
+.ripple{position:absolute;width:90px;height:90px;border-radius:50%;border:4px solid rgba(255,255,255,.7);z-index:39}
+#fade{position:absolute;inset:0;background:#000;z-index:60;pointer-events:none}
+</style></head>
+<body><div id="stage">
+<div class="glow" id="g1" style="width:900px;height:900px;background:rgba(63,163,62,.30)"></div>
+<div class="glow" id="g2" style="width:800px;height:800px;background:rgba(60,90,255,.22)"></div>
+
+<!-- MEET -->
+<div class="scene" id="meet">
+  <div class="abs c big" id="mT" style="top:820px;font-size:120px"><span id="mType"></span><span id="mCaret" style="display:inline-block;width:8px;height:110px;background:#3fa33e;vertical-align:-12px;margin-left:6px"></span></div>
+  <div class="abs" id="mLogo" style="left:310px;top:700px;width:460px;opacity:0"><img src="../assets/logo_white.png" style="width:100%"></div>
+  <div class="abs" id="mChip" style="left:640px;top:640px;opacity:0"><span style="display:inline-flex;align-items:center;gap:10px;background:#3fa33e;color:#06120a;font-weight:800;font-size:30px;padding:14px 22px;border-radius:14px">+ New website</span></div>
+</div>
+
+<!-- BUILD -->
+<div class="scene" id="build">
+  <div class="abs c big" id="bT" style="top:300px;font-size:92px;padding:0 60px">We design websites<br>that bring you <span style="color:#57c84d">customers.</span></div>
+  <div class="win" id="bW" style="left:90px;top:760px;width:900px"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>🔒 yourbusiness.com</span></div>
+    <div id="bCanvas" style="position:relative;height:560px;background:#fafafa">
+      <div class="blk" id="k0" style="position:absolute;left:30px;top:24px;width:840px;height:56px;border-radius:10px;background:#111;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#fff;font-weight:800;font-size:24px">YOUR BRAND<span style="font-weight:600;font-size:18px;opacity:.7">Home · Services · Work · Contact</span></div>
+      <div class="blk" id="k1" style="position:absolute;left:30px;top:100px;width:840px;height:250px;border-radius:14px;background:linear-gradient(120deg,#0f2a12,#3fa33e);padding:34px;color:#fff"><div style="font-weight:800;font-size:54px;letter-spacing:-.03em;line-height:1">Grow your business<br>online.</div><div style="margin-top:22px;display:inline-block;background:#fff;color:#111;font-weight:800;font-size:22px;padding:14px 22px;border-radius:999px">Get a quote →</div></div>
+      <div class="blk" id="k2" style="position:absolute;left:30px;top:370px;width:270px;height:160px;border-radius:14px;background:#e9efe7"></div>
+      <div class="blk" id="k3" style="position:absolute;left:315px;top:370px;width:270px;height:160px;border-radius:14px;background:#e7ecf6"></div>
+      <div class="blk" id="k4" style="position:absolute;left:600px;top:370px;width:270px;height:160px;border-radius:14px;background:#f3ece4"></div>
+    </div></div>
+</div>
+
+<!-- SKILLS -->
+<div class="scene" id="skills">
+  <div class="pill" id="s0"><span>Design</span><span class="dots"><i></i><i></i><i></i></span></div>
+  <div class="pill" id="s1"><span>Development</span><span class="dots"><i></i><i></i><i></i></span></div>
+  <div class="pill" id="s2"><span>SEO</span><span class="dots"><i></i><i></i><i></i></span></div>
+  <div class="win" id="sW" style="left:140px;top:1080px;width:800px;opacity:0"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span id="sUrl">🔒 surfacestone.co.uk</span></div><img id="sImg" src="../bf3/shots/ss_d.jpg"></div>
+</div>
+
+<!-- WORLD -->
+<div class="scene" id="world">
+  <div class="abs c big" id="wT" style="top:250px;font-size:84px;padding:0 50px">Built for businesses<br><span style="color:#57c84d">here &amp; abroad.</span></div>
+  <div class="win" id="wW" style="left:160px;top:690px;width:760px"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>🔒 transfoodgrosshandel.com</span></div><img src="../bf3/shots/tf_d.jpg"></div>
+  <div class="bub" id="w0" style="left:70px;top:1260px"><div class="av">🇱🇰</div><div class="tx">Love the new site! 🙌</div></div>
+  <div class="bub g" id="w1" style="right:70px;top:1380px;flex-direction:row-reverse"><div class="av">🇬🇧</div><div class="tx">Orders are coming in!</div></div>
+  <div class="bub w" id="w2" style="left:110px;top:1500px"><div class="av">🇩🇪</div><div class="tx">So fast on mobile ⚡</div></div>
+  <div class="bub" id="w3" style="right:90px;top:1620px;flex-direction:row-reverse"><div class="av">🇮🇹</div><div class="tx">Need one more ASAP!</div></div>
+  <div class="abs" id="wHearts"></div>
+</div>
+
+<!-- ENQUIRY -->
+<div class="scene" id="enquiry">
+  <div class="abs c big" id="eT" style="top:250px;font-size:80px;padding:0 60px">Your customers are online.<br><span style="color:#57c84d">Be ready for them.</span></div>
+  <div class="win" id="eW" style="left:110px;top:640px;width:860px;background:#fbfbfd">
+    <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>New message</span></div>
+    <div style="padding:30px 38px;color:#1d1d1f;font-size:30px">
+      <div style="border-bottom:1px solid #e5e5ea;padding:14px 0;color:#6e6e73">To: <b style="color:#1d1d1f">info@afaipixel.com</b></div>
+      <div style="border-bottom:1px solid #e5e5ea;padding:14px 0;color:#6e6e73">Subject: <b style="color:#1d1d1f">New website project</b></div>
+      <div id="eBody" style="padding-top:26px;line-height:1.5;min-height:330px;white-space:pre-wrap"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px"><span id="eSend" style="display:inline-flex;align-items:center;gap:10px;background:#3fa33e;color:#fff;font-weight:800;font-size:28px;padding:16px 30px;border-radius:999px">Send ➤</span></div>
+    </div></div>
+  <div class="abs" id="eToast" style="left:150px;top:1470px;width:780px;opacity:0;display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:24px 28px;backdrop-filter:blur(20px)">
+    <div style="width:70px;height:70px;border-radius:18px;background:#3fa33e;display:grid;place-items:center;font-size:36px">✓</div>
+    <div><div style="font-weight:800;font-size:34px">Message sent</div><div style="font-size:26px;color:#c7c7cc;margin-top:4px">Afai Pixel replies within one working day</div></div></div>
+</div>
+
+<!-- CTA -->
+<div class="scene" id="cta">
+  <div class="abs" id="cLogo" style="left:290px;top:520px;width:500px"><img src="../assets/logo_white.png" style="width:100%"></div>
+  <div class="abs c big" id="cT" style="top:900px;font-size:96px">Ready to grow?</div>
+  <div class="abs c" id="cBtn" style="top:1070px"><span style="display:inline-flex;align-items:center;gap:16px;background:#f5f5f7;color:#05060a;font-weight:800;font-size:46px;padding:28px 52px;border-radius:999px">💬 Message us today</span></div>
+  <div class="abs c" id="cUrl" style="top:1240px;font-weight:600;font-size:44px;letter-spacing:.02em">afaipixel.com</div>
+  <div class="abs c" id="cBf" style="top:1340px"><span style="display:inline-block;background:#3fa33e;color:#06120a;font-weight:800;font-size:32px;padding:14px 26px;border-radius:12px">BLACK FRIDAY · 20% OFF NEW WEBSITES · 1–20 DEC</span></div>
+  <div class="abs" id="cBeam" style="left:520px;top:1500px;width:40px;height:300px;border-radius:20px;background:linear-gradient(180deg,#3fa33e,transparent);filter:blur(6px);transform:rotate(20deg)"></div>
+</div>
+
+<svg class="cur" id="cur" viewBox="0 0 24 28"><path d="M2 2 L2 22 L7.5 17 L11 25 L14.5 23.5 L11 15.8 L18.5 15.5 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="ripple" id="rip" style="opacity:0"></div>
+<div id="fade"></div>
+</div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const P=(t,a,b)=>clamp((t-a)/(b-a));
+const oQ=x=>1-Math.pow(1-x,5),oC=x=>1-Math.pow(1-x,3),iO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const oB=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);let TL;
+function fw(l,txt){for(const w of TL.caps.filter(c=>c.line===l)){if(w.w.toLowerCase().replace(/[^a-z0-9]/g,'').startsWith(txt))return w.s}console.warn('nf',l,txt);return 0}
+function sc(id){return TL.scenes.find(x=>x.id===id)}
+function blurIn(e,k,dy=40){e.style.opacity=k;e.style.filter=`blur(${(1-k)*14}px)`;e.style.transform=`translateY(${(1-oQ(k))*dy}px)`}
+// cursor path: list of [t,x,y,click]
+let CP=[];
+function init(tl){TL=tl;const m=sc('meet'),b=sc('build'),s=sc('skills'),e=sc('enquiry');
+  CP=[[0,820,1300],[m.s+1.2,760,700,1],[m.s+2.0,820,1300],[b.s+0.5,250,900],[b.s+1.0,200,860,1],[b.s+1.6,600,1060,1],[b.s+2.6,880,1300],[s.s+2.6,540,1500],[s.s+3.2,520,1300,1],[sc('world').s,900,1500],[e.s+3.6,700,1450],[e.s+4.4,850,1212,1],[e.s+5.4,900,1700],[999,900,1700]];
+  const h=$('wHearts');for(let i=0;i<10;i++){const d=document.createElement('div');d.className='abs';d.id='ht'+i;d.style.cssText='font-size:56px;opacity:0';d.textContent=['❤️','🔥','👏','⭐'][i%4];h.appendChild(d)}
+}
+function cursorAt(t){for(let i=0;i<CP.length-1;i++){if(t>=CP[i][0]&&t<CP[i+1][0]){const k=iO(P(t,CP[i][0],CP[i+1][0]));return [lerp(CP[i][1],CP[i+1][1],k),lerp(CP[i][2],CP[i+1][2],k)]}}return [CP[0][1],CP[0][2]]}
+async function render(t){
+  $('g1').style.transform=`translate(${300+Math.sin(t*.3)*260}px,${200+Math.cos(t*.25)*240}px)`;
+  $('g2').style.transform=`translate(${-200+Math.cos(t*.22)*260}px,${1100+Math.sin(t*.28)*260}px)`;
+  for(const s of TL.scenes){const el=$(s.id);const a=P(t,s.s-0.2,s.s+0.2)*(1-P(t,s.e-0.15,s.e+0.2));if(a<=0){el.style.display='none';continue}el.style.display='block';el.style.opacity=a;const u=t-s.s;
+  if(s.id==='meet'){const txt='Meet Afai Pixel.';const n=clamp(Math.floor((t-0.25)/0.07),0,txt.length);const swap=P(u,1.25,1.6);
+    $('mType').textContent=txt.slice(0,n);$('mCaret').style.opacity=(Math.floor(t*3)%2===0||n<txt.length)?1:0;$('mT').style.opacity=1-swap;$('mT').style.filter=`blur(${swap*12}px)`;
+    $('mLogo').style.opacity=swap;$('mLogo').style.transform=`scale(${0.9+0.1*oQ(swap)})`;const kc=P(u,0.9,1.15)*(1-P(u,1.5,1.8));$('mChip').style.opacity=kc;$('mChip').style.transform=`scale(${0.7+0.3*oB(clamp(kc))})`}
+  if(s.id==='build'){blurIn($('bT'),P(u,0,0.5));const kw=oQ(P(u,0.2,0.8));$('bW').style.opacity=kw;$('bW').style.transform=`translateY(${(1-kw)*120}px)`;
+    for(let i=0;i<5;i++){const k=$('k'+i);const kk=P(u,0.6+i*0.28,0.9+i*0.28);k.style.opacity=kk;k.style.transform=`scale(${0.85+0.15*oB(kk)})`}}
+  if(s.id==='skills'){const pos=[[0,330],[0,520],[0,710]];['design','development','s'].forEach((w,i)=>{const e=$('s'+i);const ti=fw(2,w);const k=P(t,ti-0.15,ti+0.25);e.style.fontSize='66px';e.style.padding='24px 44px';e.style.left=((1080-e.offsetWidth)/2)+'px';e.style.top=pos[i][1]+'px';e.style.opacity=k;e.style.transform=`scale(${0.7+0.3*oB(k)})`;
+      e.querySelectorAll('.dots i').forEach((d,j)=>d.style.opacity=0.3+0.7*Math.abs(Math.sin(t*5-j*0.7)))});
+    const kw=oQ(P(u,2.4,3.0));$('sW').style.opacity=kw;$('sW').style.transform=`translateY(${(1-kw)*140}px)`;const alt=u>3.6;$('sImg').src=alt?'../bf3/shots/ks_d.jpg':'../bf3/shots/ss_d.jpg';$('sUrl').textContent=alt?'🔒 kingstonesurface.co.uk':'🔒 surfacestone.co.uk'}
+  if(s.id==='world'){blurIn($('wT'),P(u,0,0.5));const kw=oQ(P(u,0.2,0.8));$('wW').style.opacity=kw;$('wW').style.transform=`translateY(${(1-kw)*120}px) scale(${1+u*0.01})`;
+    const tb=[fw(3,'sri'),fw(3,'uk'),fw(3,'europe'),fw(3,'beyond')];for(let i=0;i<4;i++){const e=$('w'+i);const k=P(t,tb[i]-0.1,tb[i]+0.3);e.style.opacity=k;e.style.transform=`translateY(${(1-oQ(k))*40}px) scale(${0.8+0.2*oB(k)})`}
+    for(let i=0;i<10;i++){const e=$('ht'+i);const st=1.2+i*0.35;const k=P(u,st,st+1.6);e.style.opacity=k>0&&k<1?Math.sin(Math.PI*k):0;e.style.transform=`translate(${180+(i*137)%720}px,${1500-k*700}px) scale(${0.8+0.4*Math.sin(i)})`}}
+  if(s.id==='enquiry'){blurIn($('eT'),P(u,0,0.5));const kw=oQ(P(u,0.2,0.8));$('eW').style.opacity=kw;$('eW').style.transform=`translateY(${(1-kw)*120}px)`;
+    const msg="Hi Afai Pixel,\n\nWe'd love a new website for our business. Can you send us a quote?\n\nThanks!";const n=clamp(Math.floor((u-0.9)/0.035),0,msg.length);$('eBody').textContent=msg.slice(0,n);
+    const ts=4.4;$('eSend').style.transform=`scale(${1-0.12*Math.sin(Math.PI*P(u,ts-0.1,ts+0.15))})`;const kt=oQ(P(u,ts+0.3,ts+0.8));$('eToast').style.opacity=kt;$('eToast').style.transform=`translateY(${(1-kt)*40}px)`}
+  if(s.id==='cta'){const kl=oQ(P(u,0.1,0.9));$('cLogo').style.opacity=kl;$('cLogo').style.filter=`blur(${(1-kl)*16}px)`;blurIn($('cT'),P(t,fw(5,'ready')-0.2,fw(5,'ready')+0.4));
+    const kb=P(t,fw(5,'message')-0.15,fw(5,'message')+0.25);$('cBtn').style.opacity=kb;$('cBtn').style.transform=`scale(${(0.8+0.2*oB(kb))*(1+0.02*Math.sin(Math.max(0,u-2)*4))})`;blurIn($('cUrl'),P(u,1.6,2.1),20);blurIn($('cBf'),P(u,2.0,2.5),20);
+    const kbe=P(u,0.3,2.5);$('cBeam').style.opacity=Math.sin(Math.PI*kbe)*0.9;$('cBeam').style.transform=`translate(${-200+kbe*400}px,${-kbe*200}px) rotate(20deg)`}
+  }
+  const [cx,cy]=cursorAt(t);const cur=$('cur');const vis=t<sc('cta').s;cur.style.display=vis?'block':'none';cur.style.left=cx+'px';cur.style.top=cy+'px';
+  let rp=null;for(const p of CP){if(p[3]){const d=t-p[0];if(d>=0&&d<0.45)rp=[p[1],p[2],d/0.45]}}
+  const r=$('rip');if(rp&&vis){r.style.opacity=1-rp[2];r.style.left=(rp[0]-45)+'px';r.style.top=(rp[1]-45)+'px';r.style.transform=`scale(${0.4+rp[2]*1.2})`}else r.style.opacity=0;
+  $('fade').style.opacity=P(t,TL.total-0.6,TL.total);
+  await Promise.all([...document.images].filter(i=>!i.complete).map(i=>i.decode().catch(()=>{})));return true}
+</script></body></html>
