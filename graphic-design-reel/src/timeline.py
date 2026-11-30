@@ -2,7 +2,7 @@ import json,math
 vo=json.load(open('vo/vo.json'))
 BPM=128;beat=60/BPM
 # (scene, line, earliest start in beats after previous line end, tail beats)
-plan=[('hook',0,1),('pack',1,1),('logo',2,1),('print',3,1),('poster',4,1),('brand',5,1),('cta',6,1)]
+plan=[('hook',0,1),('pack',1,1),('logo',2,8),('print',3,1),('poster',4,1),('brand',5,4),('cta',6,1)]
 t=beat*0.25;clips=[];caps=[];scenes={};prev_end=0
 for sid,li,gap in plan:
     st=math.ceil((max(t,prev_end+0.15))/beat)*beat

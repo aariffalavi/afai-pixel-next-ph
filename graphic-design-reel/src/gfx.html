@@ -22,7 +22,7 @@ body{font-family:IN,'Noto Color Emoji',sans-serif;-webkit-font-smoothing:antiali
 </style></head>
 <body><div id="stage"><div id="cam">
 <div id="gbg" class="abs" style="inset:0;background:#46b03f;opacity:0"></div>
-<div id="top"><img id="logoW" src="../assets/logo_white.png" style="height:70px"><span id="badge">GRAPHIC DESIGN</span></div>
+<div id="top"><img id="logoW" src="../assets/logo_white.png" style="height:70px"><span id="badge">AFAIPIXEL.COM</span></div>
 
 <div class="scene" id="hook">
   <div id="hookMos"></div>
@@ -30,14 +30,15 @@ body{font-family:IN,'Noto Color Emoji',sans-serif;-webkit-font-smoothing:antiali
   <div class="abs k" id="hT" style="left:52px;right:52px;top:560px;font-size:150px">Designs<br>that make<br><span style="color:#46b03f">people stop.</span></div>
 </div>
 <div class="scene" id="pack"><div class="abs" id="pT" style="left:56px;top:300px"><div class="tag">01 · Packaging</div><div class="k" style="font-size:132px;margin-top:16px">Packaging<br><span style="color:#46b03f">that sells.</span></div></div><div id="pG"></div></div>
-<div class="scene" id="logo"><div class="abs" id="lT" style="left:56px;top:300px"><div class="tag">02 · Logos</div><div class="k" style="font-size:132px;margin-top:16px">Logos people<br><span style="color:#46b03f">remember.</span></div></div><div id="lG"></div></div>
+<div class="scene" id="logo"><div class="abs" id="lT" style="left:56px;top:290px"><div class="tag">02 · Logos &amp; Branding</div><div class="k" style="font-size:124px;margin-top:16px">Logos people<br><span style="color:#46b03f">remember.</span></div></div><div id="lG"></div><div class="abs" id="lC" style="left:56px;right:56px;top:1640px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:30px"><span><b style="color:#46b03f;font-size:56px;font-weight:900" id="lN">17</b>&nbsp; brands designed</span><span style="color:#a7a49d">See more at afaipixel.com</span></div></div>
 <div class="scene" id="print"><div class="abs" id="prT" style="left:56px;top:300px"><div class="tag">03 · Print</div><div class="k" style="font-size:118px;margin-top:16px">Brochures &amp;<br><span style="color:#46b03f">premium print.</span></div></div><div id="prG"></div></div>
 <div class="scene" id="poster"><div class="abs" id="poT" style="left:56px;top:300px"><div class="tag">04 · Posters &amp; Events</div><div class="k" style="font-size:110px;margin-top:16px">Posters &amp;<br><span style="color:#46b03f">exhibition stands.</span></div></div><div id="poG"></div></div>
-<div class="scene" id="brand"><div class="abs" id="bC" style="left:0;right:0;top:520px;text-align:center">
-  <img src="../assets/logo_white.png" id="bL" style="width:560px">
-  <div class="k" style="font-size:96px;margin-top:60px;color:#06120a">Since 2014</div>
-  <div style="font-weight:700;font-size:34px;margin-top:24px;color:#06120a;letter-spacing:.06em">CREATIVE DESIGN · WEB · DIGITAL MARKETING</div>
-  <div style="font-weight:700;font-size:30px;margin-top:14px;color:#0f2a12">Colombo, Sri Lanka &amp; the UK</div></div></div>
+<div class="scene" id="brand"><div class="abs" id="bC" style="left:56px;right:56px;top:300px">
+  <div class="tag">Designed by Afai Pixel</div>
+  <div class="k" style="font-size:124px;margin-top:16px">Since <span style="color:#46b03f">2014.</span></div>
+  <div id="bB" style="margin-top:56px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.6)"><div style="height:52px;background:#1b1b1b;display:flex;align-items:center;gap:10px;padding:0 18px"><i style="width:14px;height:14px;border-radius:50%;background:#ff5f57;display:inline-block"></i><i style="width:14px;height:14px;border-radius:50%;background:#febc2e;display:inline-block"></i><i style="width:14px;height:14px;border-radius:50%;background:#28c840;display:inline-block"></i><span style="margin-left:18px;flex:1;height:34px;border-radius:17px;background:#2a2a2a;color:#e8e8e8;font-weight:700;font-size:22px;display:flex;align-items:center;padding:0 18px">🔒 afaipixel.com</span></div><img src="../assets/desktop.jpg" style="width:100%;display:block"></div>
+  <div style="margin-top:44px;display:inline-block;background:#46b03f;color:#06120a;font-weight:900;font-size:68px;letter-spacing:-.02em;padding:14px 30px;border-radius:12px">afaipixel.com</div>
+  <div style="font-weight:700;font-size:30px;margin-top:26px;color:#a7a49d;letter-spacing:.04em">Creative design · Web · Digital marketing<br>Colombo, Sri Lanka &amp; the UK</div></div></div>
 <div class="scene" id="cta">
   <div id="ctaMos"></div>
   <div class="abs" style="inset:0;background:rgba(11,11,11,.82)"></div>
@@ -64,7 +65,7 @@ function init(tl){TL=tl;BEAT=60/tl.bpm;
   mos.forEach((f,i)=>{const c=i%3,r=Math.floor(i/3);card('hookMos','hm'+i,f,c*360+4,240+r*480,352,470,0)});
   mos.forEach((f,i)=>{const c=i%3,r=Math.floor(i/3);card('ctaMos','cm'+i,f,c*360+4,240+r*480,352,470,0)});
   card('pG','p0','blackroots_3.png',56,720,600,600,-4);card('pG','p1','blackroots_5.png',560,860,470,470,5);card('pG','p2','blackroots_6.jpg',140,1300,600,400,-2);
-  card('lG','l0','starn_6.jpg',56,700,600,600,-4);card('lG','l1','blackroots_0.png',580,820,450,450,5);card('lG','l2','starn_1.jpg',150,1290,740,420,-2);
+  const LT=['starn','blackroots','utravels','maryam','smeraldo','kingstone','surfacestone','agl','transfood','primepark','windoors','global','jjunk','sjvip','gateway','ritecost','indian'];{const tw=227,th=170,gx=20,gy=20;LT.forEach((n,i)=>{const c=i%4,r=Math.floor(i/4);const d=document.createElement('div');d.className='ph';d.id='l'+i;d.dataset.rot=0;const bg=n==='kingstone'?'#1f272d':'#fff';d.style.cssText=`left:${56+c*(tw+gx)}px;top:${620+r*(th+gy)}px;width:${tw}px;height:${th}px;opacity:0;background:${bg};display:flex;align-items:center;justify-content:center`;d.innerHTML=`<img src="tiles/${n}.png" style="max-width:86%;max-height:78%;width:auto;height:auto;object-fit:contain">`;$('lG').appendChild(d)})}
   card('prG','r0','autodirect_0.jpg',56,700,760,570,-4);card('prG','r1','autodirect_3.jpg',300,1080,720,540,4);
   card('poG','q0','bangkok_2.png',56,690,400,600,-6);card('poG','q1','bangkok_5.png',340,720,400,600,0);card('poG','q2','bangkok_6.png',624,690,400,600,6);card('poG','q3','bangkok_0.jpg',200,1250,600,420,-2);
   IMP.push(fw(0,'stop'),sc('pack').s+0.1,sc('logo').s+0.1,sc('print').s+0.1,sc('poster').s+0.1,fw(5,'designed'),fw(6,'design'));
@@ -74,17 +75,17 @@ async function render(t){
   let sh=0;for(const ti of IMP){const d=t-ti;if(d>=0&&d<0.2)sh=Math.max(sh,1-d/0.2)}
   $('cam').style.transform=`translate(${Math.sin(t*93)*10*sh}px,${Math.cos(t*79)*10*sh}px)`;
   let fl=0;for(const ti of [fw(5,'designed'),fw(6,'design')]){const d=t-ti;if(d>=0&&d<0.12)fl=Math.max(fl,0.55*(1-d/0.12))}$('flash').style.opacity=fl;
-  const B=sc('brand');const green=t>=B.s&&t<B.e;$('gbg').style.opacity=green?1:0;$('logoW').style.filter=green?'brightness(0)':'none';$('badge').style.color=green?'#06120a':'#f4f2ed';
+  const green=false;$('gbg').style.opacity=green?1:0;$('logoW').style.filter=green?'brightness(0)':'none';$('badge').style.color=green?'#06120a':'#f4f2ed';
   $('ticker').style.background=green?'#06120a':'#46b03f';$('ticker').style.color=green?'#46b03f':'#06120a';
   const uw=document.querySelector('.tu').offsetWidth;$('tk').style.transform=`translateX(${-((t*120)%uw)}px)`;
   for(const s of TL.scenes){const e=$(s.id);const on=t>=s.s&&t<s.e;e.style.display=on?'block':'none';if(!on)continue;const u=t-s.s;
   if(s.id==='hook'){for(let i=0;i<9;i++){const el=$('hm'+i);const k=oQ(P(u,-0.3+i*0.05,0.0+i*0.05));el.style.opacity=k;el.style.transform=`scale(${1.06+u*0.02})`}
     const k=P(t,-0.2,0.05);$('hT').style.transform=`scale(${1+0.02*Math.exp(-((t%BEAT)/BEAT)*6)})`;$('hT').style.opacity=1}
   if(s.id==='pack'){const k=oQ(P(u,0,0.25));$('pT').style.opacity=k;$('pT').style.transform=`translateX(${(1-k)*-120}px)`;cards('p',3,t,s.s+0.05)}
-  if(s.id==='logo'){const k=oQ(P(u,0,0.25));$('lT').style.opacity=k;$('lT').style.transform=`translateX(${(1-k)*-120}px)`;cards('l',3,t,s.s+0.05)}
+  if(s.id==='logo'){const k=oQ(P(u,0,0.25));$('lT').style.opacity=k;$('lT').style.transform=`translateX(${(1-k)*-120}px)`;for(let i=0;i<17;i++){const e=$('l'+i);const kk=oQ(P(t,s.s+0.1+i*0.09,s.s+0.4+i*0.09));e.style.opacity=kk;e.style.transform=`scale(${1.4-0.4*kk})`}const kc=oQ(P(u,1.2,1.6));$('lC').style.opacity=kc;$('lN').textContent=Math.round(17*oQ(P(u,0.1,1.7)))}
   if(s.id==='print'){const k=oQ(P(u,0,0.25));$('prT').style.opacity=k;$('prT').style.transform=`translateX(${(1-k)*-120}px)`;cards('r',2,t,s.s+0.05,0.25)}
   if(s.id==='poster'){const k=oQ(P(u,0,0.25));$('poT').style.opacity=k;$('poT').style.transform=`translateX(${(1-k)*-120}px)`;cards('q',4,t,s.s+0.05,0.15)}
-  if(s.id==='brand'){const k=oQ(P(u,0,0.35));$('bC').style.opacity=k;$('bC').style.transform=`scale(${1.2-0.2*k})`;$('bL').style.filter='brightness(0)'}
+  if(s.id==='brand'){const k=oQ(P(u,0,0.35));$('bC').style.opacity=k;$('bC').style.transform=`translateY(${(1-k)*80}px)`;const kb=oQ(P(u,0.2,0.7));$('bB').style.transform=`scale(${0.9+0.1*kb})`}
   if(s.id==='cta'){for(let i=0;i<9;i++){const el=$('cm'+i);el.style.opacity=1;el.style.transform=`scale(${1.04+u*0.01})`}
     const k=oQ(P(u,0,0.3));$('cC').style.opacity=k;$('cC').style.transform=`translateY(${(1-k)*60}px)`;
     const td=fw(6,'design');const kk=P(t,td-0.04,td+0.15);$('cK').style.opacity=kk>0?1:0;$('cK').style.transform=`scale(${(kk<=0?1.6:1.6-0.6*oQ(kk))*(t>td+0.3?1+0.03*Math.exp(-((t%BEAT)/BEAT)*6):1)})`;$('cK').style.transformOrigin='0 50%'}
